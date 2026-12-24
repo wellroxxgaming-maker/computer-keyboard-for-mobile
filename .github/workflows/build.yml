@@ -5,7 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o PCKeyboard.zip -d app
+      - name: Unzip project
+        run: |
+          ls -la
+          f=PCKeyboard.zip
+          [ -f "$f" ] || f=$(find . -maxdepth 1 -iname '*.zip' | head -n 1)
+          if [ -z "$f" ]; then echo "No zip file in repo. Upload PCKeyboard.zip"; exit 1; fi
+          unzip -o "$f" -d app
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
